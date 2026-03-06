@@ -1,0 +1,207 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Font Faces ──────────────────────────────────────────────── */
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/assets/fonts/CabinetGrotesk-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/assets/fonts/Satoshi-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* AHH SplitSense — Dark Fintech Theme */
+    /* Background: deep slate-black */
+    --background: 0.13 0.008 250;
+    /* Foreground: crisp off-white */
+    --foreground: 0.97 0.005 240;
+
+    /* Cards: slightly lighter slate */
+    --card: 0.17 0.012 250;
+    --card-foreground: 0.97 0.005 240;
+
+    /* Popover */
+    --popover: 0.19 0.014 248;
+    --popover-foreground: 0.97 0.005 240;
+
+    /* Primary: vivid emerald green */
+    --primary: 0.72 0.18 160;
+    --primary-foreground: 0.12 0.01 250;
+
+    /* Secondary: muted slate */
+    --secondary: 0.22 0.016 250;
+    --secondary-foreground: 0.85 0.01 240;
+
+    /* Muted */
+    --muted: 0.2 0.012 250;
+    --muted-foreground: 0.55 0.02 240;
+
+    /* Accent: electric cyan */
+    --accent: 0.27 0.025 250;
+    --accent-foreground: 0.97 0.005 240;
+
+    /* Destructive: warm red */
+    --destructive: 0.62 0.22 22;
+    --destructive-foreground: 0.97 0 0;
+
+    /* Borders */
+    --border: 0.28 0.018 250;
+    --input: 0.24 0.016 250;
+    --ring: 0.72 0.18 160;
+
+    /* Chart colors */
+    --chart-1: 0.72 0.18 160;
+    --chart-2: 0.65 0.2 195;
+    --chart-3: 0.62 0.22 22;
+    --chart-4: 0.78 0.16 85;
+    --chart-5: 0.68 0.2 285;
+
+    /* Sidebar */
+    --sidebar: 0.15 0.01 250;
+    --sidebar-foreground: 0.97 0.005 240;
+    --sidebar-primary: 0.72 0.18 160;
+    --sidebar-primary-foreground: 0.12 0.01 250;
+    --sidebar-accent: 0.22 0.016 250;
+    --sidebar-accent-foreground: 0.85 0.01 240;
+    --sidebar-border: 0.28 0.018 250;
+    --sidebar-ring: 0.72 0.18 160;
+
+    /* Custom semantic tokens */
+    --success: 0.72 0.18 160;
+    --success-foreground: 0.12 0.01 250;
+    --warning: 0.78 0.16 85;
+    --warning-foreground: 0.12 0.01 250;
+    --info: 0.65 0.2 195;
+    --info-foreground: 0.12 0.01 250;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Selection color */
+  ::selection {
+    background: oklch(0.72 0.18 160 / 0.3);
+    color: oklch(0.97 0.005 240);
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: oklch(0.15 0.01 250);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.35 0.02 250);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.72 0.18 160 / 0.6);
+  }
+}
+
+/* ─── Custom Utility Classes ──────────────────────────────────── */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .glow-primary {
+    box-shadow: 0 0 20px oklch(0.72 0.18 160 / 0.3);
+  }
+
+  .glow-primary-sm {
+    box-shadow: 0 0 10px oklch(0.72 0.18 160 / 0.2);
+  }
+
+  .gradient-emerald {
+    background: linear-gradient(
+      135deg,
+      oklch(0.72 0.18 160),
+      oklch(0.65 0.2 195)
+    );
+  }
+
+  .gradient-card {
+    background: linear-gradient(
+      135deg,
+      oklch(0.17 0.012 250),
+      oklch(0.15 0.01 248)
+    );
+  }
+
+  .noise-overlay::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: 0.04;
+  }
+}
+
+/* ─── Animation keyframes ──────────────────────────────────────── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 oklch(0.72 0.18 160 / 0.4); }
+  70% { box-shadow: 0 0 0 10px oklch(0.72 0.18 160 / 0); }
+  100% { box-shadow: 0 0 0 0 oklch(0.72 0.18 160 / 0); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.4s ease-out forwards;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    oklch(0.2 0.012 250) 0%,
+    oklch(0.28 0.018 250) 50%,
+    oklch(0.2 0.012 250) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
